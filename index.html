@@ -43,11 +43,35 @@
 <p>1. امسح رمز QR باستخدام تطبيق Qi.</p>
 <p>2. ادفع مبلغ <strong style="color:var(--gold)">7,500 دينار</strong>.</p>
 <p>3. احتفظ بتأكيد العملية، وانتظر تأكيد وصول المبلغ.</p>
-<p>4. بعد التأكيد، يتم إرسال نسختَي PDF إليك مباشرة من فريق A&H.</p>
+<p>4. بعد التأكيد، أرسل بيانات الطلب عبر واتساب، وسيتم إرسال نسختَي PDF إليك بعد التحقق من وصول المبلغ.</p>
 <p class="muted">لا تعتمد على صورة التحويل وحدها؛ يتم تأكيد وصول المبلغ أولاً.</p>
 </div>
 <img class="qr" src="qi-qr.png" alt="رمز QR للدفع عبر Qi">
 </div>
+<div class="tile" style="margin-top:20px">
+<h2 style="margin-top:0">إرسال طلبك عبر واتساب</h2>
+<p class="muted">املأ البيانات بعد إتمام الدفع، ثم اضغط إرسال الطلب. سيفتح واتساب برسالة جاهزة لمراجعتها وإرسالها.</p>
+<form id="orderForm">
+<label for="buyerName">الاسم</label>
+<input id="buyerName" name="buyerName" required autocomplete="name" placeholder="اكتب اسمك" style="display:block;width:100%;margin:6px 0 16px;padding:13px;border-radius:6px;border:1px solid #655333;background:#090909;color:#f7f3e9;font:inherit">
+<label for="buyerPhone">رقم واتساب للتواصل</label>
+<input id="buyerPhone" name="buyerPhone" required type="tel" autocomplete="tel" placeholder="مثال: 07xxxxxxxxx" style="display:block;width:100%;margin:6px 0 16px;padding:13px;border-radius:6px;border:1px solid #655333;background:#090909;color:#f7f3e9;font:inherit">
+<label for="paymentRef">رقم أو مرجع عملية الدفع</label>
+<input id="paymentRef" name="paymentRef" required placeholder="اكتب مرجع العملية" style="display:block;width:100%;margin:6px 0 18px;padding:13px;border-radius:6px;border:1px solid #655333;background:#090909;color:#f7f3e9;font:inherit">
+<button class="btn" type="submit" style="border:0;cursor:pointer;font:inherit">إرسال الطلب عبر واتساب</button>
+</form>
+</div>
+<script>
+document.getElementById('orderForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  const name = document.getElementById('buyerName').value.trim();
+  const phone = document.getElementById('buyerPhone').value.trim();
+  const ref = document.getElementById('paymentRef').value.trim();
+  if (!name || !phone || !ref) return;
+  const message = `طلب كتاب 30 يوماً لتغيير حياتك\nالاسم: ${name}\nرقم التواصل: ${phone}\nمرجع الدفع: ${ref}\nالمنتج: نسختا PDF (الهاتف وA5 للطباعة)\nالمبلغ: 7,500 دينار عراقي`;
+  window.open('https://wa.me/9647904888781?text=' + encodeURIComponent(message), '_blank', 'noopener');
+});
+</script>
 </section>
 </main>
 <footer><div class="wrap">© A&H Digital Books — ابدأ اليوم، ولا تنتظر الظروف المثالية.</div></footer>
